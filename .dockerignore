@@ -1,0 +1,13 @@
+.git
+.trae
+recipe
+Dockerfile
+docker*
+images
+test_files
+tmp.py
+README.md
+_config.yml
+__pycache__
+*.pyc
+*.pyo

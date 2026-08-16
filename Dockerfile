@@ -1,13 +1,17 @@
+# Build as linux/amd64 (targets x86_64, matching the upstream biocontainers
+# image). On Apple Silicon hosts, build with:
+#   docker buildx build --platform linux/amd64 --push -t quay.io/bioinfortools/gs-tama:1.0.4 .
+#
 # ========== Stage 1: Builder ==========
 # python 3.12 slim base (via Docker Hub mirror); installs only the pip packages
 # (pysam and biopython ship prebuilt manylinux wheels, no compilation needed).
-FROM docker.1ms.run/library/python:3.12-slim-bookworm AS builder
+FROM --platform=linux/amd64 docker.1ms.run/library/python:3.12-slim-bookworm AS builder
 
 # Install Python packages into an isolated prefix so they can be copied cleanly
 RUN pip install --no-cache-dir --prefix=/install biopython pysam
 
 # ========== Stage 2: Final runtime ==========
-FROM docker.1ms.run/library/python:3.12-slim-bookworm
+FROM --platform=linux/amd64 docker.1ms.run/library/python:3.12-slim-bookworm
 
 # Runtime system libraries + bioinformatics tools (Debian apt packages)
 RUN apt-get update && apt-get install -y --no-install-recommends \

@@ -5,12 +5,12 @@ package:
   version: {{ version }}
 
 build:
-  number: 2
+  number: 3
   noarch: generic
 
 source:
   url: https://github.com/SiYangming/gs-tama/archive/refs/tags/v1.0.4.tar.gz
-  sha256: f14c912701e24c7428549679b50b53ae20acbd86a68849e90769f6be7988e2c6
+  sha256: 655005685f060ceb8ec1b8f862181df9ecc3669b79af4c579a84920e62470d03
 
 requirements:
   run:

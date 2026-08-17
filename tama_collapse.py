@@ -168,6 +168,12 @@ ap.add_argument("-vc",
                 nargs=1,
                 help="Variation coverage threshold: Default 5 reads")
 
+# Handle -version before argparse validates required arguments
+# (restores the 1.0.3 behaviour: print a clean version line and exit 0)
+if len(sys.argv) == 2 and sys.argv[1] == "-version":
+    print(tc_date)
+    sys.exit(0)
+
 opts = ap.parse_args()
 if (len(sys.argv) == 0 or len(sys.argv) == 1 or len(sys.argv) == 2
         or sys.argv[1] == "-h"):

@@ -17,9 +17,10 @@ done
 # Remove temporary / compiled files that should not be shipped in the package
 rm -f $PREFIX/bin/tmp.py $PREFIX/bin/__init__.pyc
 
-# Add python shebang to executable scripts under tama_go and copy them to bin.
-# Uses a portable shell approach (works on both GNU/Linux and macOS/BSD).
-for i in $(find tama_go/ -type f -perm -111); do
+# Add a python shebang to ALL scripts under tama_go (some lack the executable
+# bit, e.g. tama_flnc_polya_cleanup.py) and copy them to bin, so every tool is
+# available on PATH. Uses a portable shell approach (GNU/Linux and macOS/BSD).
+for i in $(find tama_go/ -type f -name "*.py"); do
     tmp=$(mktemp)
     {
         printf '#!/usr/bin/env python\n\n'

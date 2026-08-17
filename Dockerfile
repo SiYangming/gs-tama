@@ -34,6 +34,17 @@ COPY --from=builder /install /usr/local
 WORKDIR /opt/gs-tama
 COPY . .
 
+# Make every tama_go utility script executable with a python shebang and place
+# them on PATH (nf-core modules invoke them by name, e.g.
+# tama_flnc_polya_cleanup.py). Some scripts ship without the executable bit.
+RUN for f in $(find /opt/gs-tama/tama_go -name "*.py"); do \
+        tmp=$(mktemp); \
+        { printf '#!/usr/bin/env python\n\n'; cat "$f"; } > "$tmp"; \
+        mv "$tmp" "$f"; \
+        chmod +x "$f"; \
+        ln -sf "$f" /usr/local/bin/; \
+    done
+
 ENV PATH="/opt/gs-tama:/usr/local/bin:${PATH}" \
     LC_ALL=C
 

@@ -120,6 +120,12 @@ ap.add_argument("-v",
                 nargs=1,
                 help="Prints out version date and exits.")
 
+# Handle -version before argparse validates required arguments
+# (restores the 1.0.3 behaviour: print a clean version line and exit 0)
+if len(sys.argv) == 2 and sys.argv[1] == "-version":
+    print(tm_version)
+    sys.exit(0)
+
 opts = ap.parse_args()
 if (len(sys.argv) == 0 or len(sys.argv) == 1 or len(sys.argv) == 2
         or sys.argv[1] == "-h"):

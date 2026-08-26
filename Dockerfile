@@ -14,7 +14,9 @@ RUN pip install --no-cache-dir --prefix=/install biopython pysam
 FROM --platform=linux/amd64 docker.1ms.run/library/python:3.12-slim-bookworm
 
 # Runtime system libraries + bioinformatics tools (Debian apt packages)
+# procps provides `ps`/`pgrep` for monitoring helpers (e.g. Nextflow tasks).
 RUN apt-get update && apt-get install -y --no-install-recommends \
+        procps \
         libhts3 \
         libcurl4 \
         libssl3 \
@@ -44,6 +46,12 @@ RUN for f in $(find /opt/gs-tama/tama_go -name "*.py"); do \
         chmod +x "$f"; \
         ln -sf "$f" /usr/local/bin/; \
     done
+
+# Fix file permissions so all scripts can run as an arbitrary (non-root) user.
+# `chmod -R a+rX` grants read to all users while keeping the execute bit on
+# directories and already-executable files: scripts shipped as 711 become 755,
+# so Python/Nextflow can read them when running with -u $(id -u):$(id -g).
+RUN chmod -R a+rX /opt/gs-tama
 
 ENV PATH="/opt/gs-tama:/usr/local/bin:${PATH}" \
     LC_ALL=C
